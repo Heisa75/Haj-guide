@@ -4,17 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#091A10" id="metaThemeColor">
+<meta name="theme-color" content="#0E1113" id="metaThemeColor">
 <title>دليل الحج الشامل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
   /* Dark Mode (Default) */
-  --bg: #091A10; --bg2: #0F2418; --card: rgba(255,255,255,.044); --cb: rgba(196,152,64,.18);
-  --gold: #C49840; --gold-l: #DDB96A; --gold-d: rgba(196,152,64,.12);
-  --green-l: #40916C; --cream: #F2E8D0; --cream-d: rgba(242,232,208,.60);
-  --red: #D97070; --blue: #82B8D4; --nav-h: 66px; --r: 14px;
+  /* Noor · dark (this app opens dark). Depth is stacked shadows, not one drop. */
+  --bg: #0E1113; --bg2: #171B1E; --card: #171B1E; --cb: rgba(255,255,255,.07);
+  --accent: #58C49E; --accent-2: #8FE3C2; --accent-soft: rgba(88,196,158,.16);
+  --gold: var(--accent); --gold-l: var(--accent-2); --gold-d: var(--accent-soft);
+  --green-l: var(--accent); --cream: #F0F2F1; --cream-d: #9AA3A9;
+  --red: #E08A8A; --blue: #8FBEDA; --nav-h: 66px; --r: 18px;
+  --e2: 0 2px 4px rgba(0,0,0,.40), 0 14px 30px rgba(0,0,0,.42), 0 32px 64px rgba(0,0,0,.34);
   
   /* Font Scaling Variable */
   --f-scale: 1;
@@ -22,16 +25,18 @@
 
 /* Light Mode Overrides */
 body.light {
-  --bg: #F5F2EB; --bg2: #FFFFFF; --card: #FFFFFF; 
-  --cb: rgba(196,152,64,.3);
-  --cream: #1A251E; --cream-d: #4A554E; 
-  --gold: #A07828; --gold-d: rgba(196,152,64,.15);
-  --gold-l: #8A6420;
-  --green-l: #2D6A4F; --red: #B33939; --blue: #2980B9;
+  --bg: #F2F1ED; --bg2: #FFFFFF; --card: #FFFFFF;
+  --cb: rgba(17,22,26,.08);
+  --accent: #2E7D63; --accent-2: #7FC9A9; --accent-soft: rgba(46,125,99,.12);
+  --cream: #11161A; --cream-d: #5F6873;
+  --gold: var(--accent); --gold-d: var(--accent-soft);
+  --gold-l: var(--accent);
+  --green-l: var(--accent); --red: #B33939; --blue: #2563A8;
+  --e2: 0 1px 2px rgba(17,22,26,.05), 0 10px 22px rgba(17,22,26,.05), 0 28px 56px rgba(17,22,26,.06);
 }
 body.light .modal { background: var(--bg2); box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
 body.light .bnav { background: var(--bg2); border-top: 1px solid var(--cb); }
-body.light .dua-ar { background: rgba(196,152,64,.08); }
+body.light .dua-ar { background: var(--accent-soft); }
 body.light .dua-en { background: rgba(0,0,0,.03); }
 body.light .dc.cur { background: #FAF5E8; border-color: var(--gold); }
 body.light .dc.done { background: #F0F5F2; }
@@ -55,7 +60,7 @@ body::before{content:'';position:fixed;inset:0;opacity:.03;
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;display:flex;
 align-items:flex-start;justify-content:center;padding:16px 16px 80px;overflow-y:auto;backdrop-filter:blur(6px)}
 .overlay.hidden{display:none}
-.modal{background:#0F2418;border:1px solid var(--cb);border-radius:20px;padding:24px 20px;
+.modal{background:var(--bg2);border:1px solid var(--cb);border-radius:20px;padding:24px 20px;
 width:100%;max-width:380px;text-align:center;transition:background-color 0.3s}
 .modal-bism{font-family:'Scheherazade New',serif;font-size:1.9rem;color:var(--gold);margin-bottom:10px;line-height:1.5}
 .modal h2{font-family:'Scheherazade New',serif;font-size:1.4rem;color:var(--cream);margin-bottom:5px}
@@ -72,7 +77,7 @@ background:transparent;color:var(--cream-d);font-family:'Noto Naskh Arabic',seri
 font-size:.82rem;cursor:pointer;transition:all .2s;text-align:center}
 .rb.on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
 .btn-start{width:100%;padding:13px;border-radius:12px;
-background:linear-gradient(135deg,var(--gold),#A07828);border:none;
+background:var(--accent);border:none;
 color:#FFFFFF;font-family:'Noto Naskh Arabic',serif;font-size:1.05rem;
 font-weight:700;cursor:pointer;margin-top:10px}
 .btn-start:active{opacity:.82}
@@ -86,15 +91,15 @@ padding:10px 12px;cursor:pointer;text-align:right;transition:all .2s}
 .type-card.selected{border-color:var(--gold);background:var(--gold-d)}
 .tc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tc-name{font-family:'Scheherazade New',serif;font-size:1rem;color:var(--cream)}
-.tc-badge{font-size:.72rem;padding:2px 8px;border-radius:8px;background:rgba(196,152,64,.15);
-color:#E2C27A;border:1px solid rgba(196,152,64,.25)}
+.tc-badge{font-size:.72rem;padding:2px 8px;border-radius:8px;background:var(--accent-soft);
+color:#E2C27A;border:1px solid var(--accent-soft)}
 .tc-desc{font-size:.76rem;color:var(--cream-d);margin-top:5px;line-height:1.6}
 .tc-en{font-size:.68rem;color:var(--cream-d);font-family:'Cormorant Garamond',serif;
 font-style:italic;margin-top:3px;direction:ltr;text-align:left}
 
 /* HEADER */
 .app-header{padding:16px 16px 10px;display:flex;align-items:center;justify-content:space-between;
-border-bottom:1px solid rgba(196,152,64,.1)}
+border-bottom:1px solid var(--accent-soft)}
 .hd-left .hd-hijri{font-family:'Scheherazade New',serif;font-size:.95rem;color:var(--gold)}
 .hd-left .hd-greg{font-size:.72rem;color:var(--cream-d);font-family:'Cormorant Garamond',serif}
 .hd-right{display:flex; align-items:center; gap:12px; text-align:left}
@@ -119,7 +124,7 @@ cursor:pointer;font-size:1.1rem;transition:all 0.3s;color:var(--cream);margin-ri
 /* BOTTOM NAV */
 .bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
 width:100%;max-width:480px;height:var(--nav-h);background:#07150D;
-border-top:1px solid rgba(196,152,64,.12);display:flex;z-index:100;transition:background-color 0.3s}
+border-top:1px solid var(--accent-soft);display:flex;z-index:100;transition:background-color 0.3s}
 .ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
 gap:2px;cursor:pointer;border:none;background:transparent;padding:0}
 .ni .ico{font-size:1.25rem;line-height:1;transition:transform .2s}
@@ -141,7 +146,7 @@ gap:2px;cursor:pointer;border:none;background:transparent;padding:0}
 
 /* DASHBOARD */
 .prog-bar-bg{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:6px}
-.prog-bar{height:100%;background:linear-gradient(90deg,var(--green-l),var(--gold));border-radius:3px;transition:width .5s}
+.prog-bar{height:100%;background:var(--accent);border-radius:3px;transition:width .5s}
 .session-bar{display:flex;align-items:center;justify-content:space-between;
 background:var(--card);border:1px solid var(--cb);border-radius:var(--r);
 padding:10px 14px;margin-bottom:12px}
@@ -157,7 +162,7 @@ padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:12px;transi
 .dc.locked{opacity:.35;cursor:default}
 .dc-badge{width:42px;height:42px;border-radius:50%;border:1px solid var(--cb);
 display:flex;flex-direction:column;align-items:center;justify-content:center;
-flex-shrink:0;line-height:1.1;background:rgba(196,152,64,.08)}
+flex-shrink:0;line-height:1.1;background:var(--accent-soft)}
 .dc.cur .dc-badge{border-color:var(--gold)}
 .dc-badge .db-dh{font-size:.6rem;color:var(--gold)}
 .dc-badge .db-n{font-size:1rem;font-family:'Scheherazade New',serif;color:var(--cream)}
@@ -178,12 +183,12 @@ background:var(--card);border:1px solid var(--cb);border-radius:12px;
 margin-bottom:7px;cursor:pointer;transition:border-color .2s}
 .step.done{opacity:.55;border-color:rgba(64,145,108,.35);background:rgba(64,145,108,.06)}
 .step.done .s-ar{text-decoration:line-through;text-decoration-color:var(--green-l)}
-.step.info-step{cursor:default;background:rgba(196,152,64,.05);border-color:rgba(196,152,64,.2)}
+.step.info-step{cursor:default;background:var(--accent-soft);border-color:var(--accent-soft)}
 .s-chk{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--cb);
 flex-shrink:0;display:flex;align-items:center;justify-content:center;
 font-size:.75rem;transition:all .2s;margin-top:2px}
 .step.done .s-chk{background:var(--green-l);border-color:var(--green-l);color:#fff}
-.step.info-step .s-chk{background:rgba(196,152,64,.15);border-color:var(--gold);color:var(--gold)}
+.step.info-step .s-chk{background:var(--accent-soft);border-color:var(--gold);color:var(--gold)}
 .s-body{flex:1}
 .s-ar{font-size:calc(.92rem * var(--f-scale));color:var(--cream);line-height:1.5;transition:font-size 0.2s}
 .s-en{font-size:calc(.78rem * var(--f-scale));color:rgba(242,232,208,.78);font-family:'Cormorant Garamond',serif;
@@ -191,12 +196,12 @@ font-style:italic;margin-top:3px;direction:ltr;text-align:left;line-height:1.4;t
 .s-note{font-size:.72rem;color:var(--gold);margin-top:3px}
 .badges{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
 .bdg{font-size:.62rem;padding:1px 7px;border-radius:8px;font-family:'Noto Naskh Arabic',serif}
-.bdg.rukn{background:rgba(196,152,64,.15);color:var(--gold);border:1px solid rgba(196,152,64,.3)}
+.bdg.rukn{background:var(--accent-soft);color:var(--gold);border:1px solid var(--accent-soft)}
 .bdg.wajib{background:rgba(130,184,212,.12);color:var(--blue);border:1px solid rgba(130,184,212,.25)}
 .bdg.sunnah{background:rgba(64,145,108,.15);color:var(--green-l);border:1px solid rgba(64,145,108,.3)}
 .bdg.women{background:rgba(217,112,112,.12);color:var(--red);border:1px solid rgba(217,112,112,.25)}
 .bdg.men{background:rgba(130,184,212,.1);color:var(--blue);border:1px solid rgba(130,184,212,.2)}
-.bdg.info{background:rgba(196,152,64,.1);color:var(--gold-l);border:1px solid rgba(196,152,64,.2)}
+.bdg.info{background:var(--accent-soft);color:var(--gold-l);border:1px solid var(--accent-soft)}
 
 /* COUNTERS */
 .ctr-section{margin-bottom:18px}
@@ -215,14 +220,14 @@ border-radius:8px;border:1px solid var(--cb);white-space:nowrap}
 .rdot{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--cb);
 display:flex;align-items:center;justify-content:center;font-size:.78rem;
 color:var(--cream-d);cursor:pointer;transition:all .28s}
-.rdot.done{background:var(--gold);border-color:var(--gold);color:#091A10;font-weight:700}
+.rdot.done{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:700}
 .rdot.cur{border-color:var(--gold);color:var(--gold);animation:glow 1.8s infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(196,152,64,.4)}50%{box-shadow:0 0 0 7px rgba(196,152,64,0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 var(--accent-soft)}50%{box-shadow:0 0 0 7px var(--accent-soft)}}
 .tb-btns{display:flex;gap:7px}
 .btn-lap{flex:1;padding:9px;border-radius:10px;border:1px solid var(--gold);
 background:var(--gold-d);color:var(--gold);font-family:'Noto Naskh Arabic',serif;
 font-size:.82rem;cursor:pointer;transition:all .15s}
-.btn-lap:active{background:var(--gold);color:#091A10;transform:scale(.96)}
+.btn-lap:active{background:var(--gold);color:var(--bg);transform:scale(.96)}
 .btn-lap.done-all{background:var(--green-l);border-color:var(--green-l);color:#fff}
 .btn-rst{padding:9px 13px;border-radius:10px;border:1px solid rgba(217,112,112,.3);
 background:rgba(217,112,112,.08);color:var(--red);font-size:.8rem;cursor:pointer}
@@ -237,11 +242,11 @@ padding:14px;text-align:center;margin-bottom:12px}
 .pb-big{font-family:'Scheherazade New',serif;font-size:3.2rem;color:var(--cream);line-height:1}
 .pb-of{font-size:.78rem;color:var(--cream-d)}
 .pb-bar-bg{height:7px;background:rgba(255,255,255,.08);border-radius:4px;margin:8px 0;overflow:hidden}
-.pb-bar{height:100%;background:linear-gradient(90deg,var(--green-l),var(--gold));border-radius:4px;transition:width .3s}
+.pb-bar{height:100%;background:var(--accent);border-radius:4px;transition:width .3s}
 .pb-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .btn-pb{padding:9px 16px;border-radius:10px;border:1px solid var(--gold);background:var(--gold-d);
 color:var(--gold);font-family:'Noto Naskh Arabic',serif;font-size:.85rem;cursor:pointer}
-.btn-pb:active{background:var(--gold);color:#091A10}
+.btn-pb:active{background:var(--gold);color:var(--bg)}
 .btn-pb.neg{border-color:var(--red);color:var(--red);background:rgba(217,112,112,.08)}
 .jam-day-sec{margin-bottom:14px}
 .jam-day-title{font-size:.82rem;color:var(--cream);margin-bottom:8px;display:flex;align-items:center;gap:8px}
@@ -258,7 +263,7 @@ color:var(--gold);font-family:'Noto Naskh Arabic',serif;font-size:.85rem;cursor:
 .pd.hit{background:var(--gold)}
 .jam-btn{width:100%;padding:6px;border-radius:8px;border:1px solid var(--gold);
 background:var(--gold-d);color:var(--gold);font-size:.95rem;cursor:pointer;margin-top:4px}
-.jam-btn:active{background:var(--gold);color:#091A10;transform:scale(.95)}
+.jam-btn:active{background:var(--gold);color:var(--bg);transform:scale(.95)}
 .jam-btn.done{background:var(--green-l);border-color:var(--green-l);color:#fff;cursor:default}
 
 /* DUAS */
@@ -275,7 +280,7 @@ background:var(--gold-d);color:var(--gold);font-size:.95rem;cursor:pointer;margi
 .dua-item.open .dua-body{display:block}
 .dua-ar{font-family:'Scheherazade New',serif;font-size:calc(1.18rem * var(--f-scale));color:var(--cream);
 line-height:2.1;text-align:right;direction:rtl;padding:10px 12px;
-background:rgba(196,152,64,.06);border-radius:8px;border-right:3px solid var(--gold);margin-bottom:8px;transition:font-size 0.2s}
+background:var(--accent-soft);border-radius:8px;border-right:3px solid var(--gold);margin-bottom:8px;transition:font-size 0.2s}
 .dua-en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:calc(.9rem * var(--f-scale));
 color:rgba(242,232,208,.8);direction:ltr;text-align:left;margin-bottom:7px;
 line-height:1.6;padding:6px 10px;background:rgba(255,255,255,.03);border-radius:6px;transition:font-size 0.2s}
@@ -298,7 +303,7 @@ font-style:italic;margin-top:1px}
 .learn-body{display:none;padding:0 14px 14px}
 .learn-item.open .learn-body{display:block}
 .learn-body p{font-size:calc(.88rem * var(--f-scale));color:var(--cream-d);line-height:1.85;margin-bottom:8px;transition:font-size 0.2s}
-.hl{padding:9px 12px;background:rgba(196,152,64,.07);border-right:3px solid var(--gold);
+.hl{padding:9px 12px;background:var(--accent-soft);border-right:3px solid var(--gold);
 border-radius:6px;font-size:calc(.88rem * var(--f-scale));color:var(--cream);margin:8px 0;line-height:1.7;transition:font-size 0.2s}
 .origin{background:rgba(64,145,108,.08);border:1px solid rgba(64,145,108,.2);
 border-radius:8px;padding:9px 12px;font-size:calc(.82rem * var(--f-scale));color:var(--green-l);margin-top:8px;transition:font-size 0.2s}
@@ -321,7 +326,7 @@ background:transparent;color:var(--cream-d);font-family:'Noto Naskh Arabic',seri
 .faq-qt{flex:1;font-size:.88rem;color:var(--cream);line-height:1.5}
 .faq-qi{color:var(--gold);font-size:.78rem;flex-shrink:0;margin-top:4px;transition:transform .2s}
 .faq-item.open .faq-qi{transform:rotate(180deg)}
-.faq-a{display:none;padding:0 13px 12px;border-top:1px solid rgba(196,152,64,.08)}
+.faq-a{display:none;padding:0 13px 12px;border-top:1px solid var(--accent-soft)}
 .faq-item.open .faq-a{display:block}
 .faq-a p{font-size:.84rem;color:var(--cream-d);line-height:1.75;padding-top:9px}
 .faq-a .madhab{font-size:.76rem;color:var(--blue);margin-top:6px;padding-top:5px;border-top:1px solid rgba(130,184,212,.1)}
@@ -330,7 +335,7 @@ background:transparent;color:var(--cream-d);font-family:'Noto Naskh Arabic',seri
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-thumb{background:var(--cb);border-radius:2px}
 .divider{height:1px;background:var(--cb);margin:14px 0}
-.notice{background:rgba(196,152,64,.06);border:1px solid rgba(196,152,64,.18);
+.notice{background:var(--accent-soft);border:1px solid var(--accent-soft);
 border-radius:10px;padding:10px 12px;font-size:.82rem;color:var(--cream-d);
 margin-bottom:12px;text-align:center}
 
@@ -483,7 +488,7 @@ margin-bottom:12px;text-align:center}
     <div class="divider"></div>
     <div class="notice" onclick="switchPage('about')" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition: transform 0.2s;">
       <span>الحج المبرور ليس له جزاء إلا الجنة 🤲</span>
-      <span style="color:var(--gold); font-size:0.75rem; background:rgba(196,152,64,.15); padding:3px 8px; border-radius:8px; border:1px solid rgba(196,152,64,.3);">عن التطبيق 🤍</span>
+      <span style="color:var(--gold); font-size:0.75rem; background:var(--accent-soft); padding:3px 8px; border-radius:8px; border:1px solid var(--accent-soft);">عن التطبيق 🤍</span>
     </div>
   </div>
 
@@ -546,16 +551,16 @@ margin-bottom:12px;text-align:center}
         تم تصميم وتطوير هذا التطبيق خالصاً لوجه الله تعالى، ليكون رفيقاً رقمياً يعين ضيوف الرحمن على أداء مناسكهم بكل يسر وطمأنينة.
       </p>
       
-      <div style="background:rgba(196,152,64,.06); border:1px solid rgba(196,152,64,.2); border-radius:12px; padding:18px; margin-bottom:22px;">
+      <div style="background:var(--accent-soft); border:1px solid var(--accent-soft); border-radius:12px; padding:18px; margin-bottom:22px;">
         <p style="font-family:'Scheherazade New',serif; font-size:1.35rem; color:var(--cream); line-height:2.1;">
           "اللَّهُمَّ اغْفِرْ لِمُطَوِّرِ هَذَا التَّطْبِيقِ وَلِوَالِدَيْهِ وَلِأَهْلِهِ، وَارْزُقْهُمْ مِنْ حَيْثُ لَا يَحْتَسِبُونَ، وَاجْعَلْ هَذَا الْعَمَلَ ثِقَلاً فِي مِيزَانِ حَسَنَاتِهِمْ، وَتَقَبَّلْ مِنْ كُلِّ مَنِ اسْتَخْدَمَهُ وَنَشَرَهُ."
         </p>
-        <button id="btnAmeen" onclick="sayAmeen(this)" style="margin-top:18px; width:100%; padding:14px; border-radius:10px; background:var(--gold); border:none; color:#091A10; font-family:'Noto Naskh Arabic',serif; font-size:1.1rem; font-weight:bold; cursor:pointer; transition:all 0.3s; box-shadow:0 4px 12px rgba(196,152,64,0.3);">
+        <button id="btnAmeen" onclick="sayAmeen(this)" style="margin-top:18px; width:100%; padding:14px; border-radius:10px; background:var(--gold); border:none; color:var(--bg); font-family:'Noto Naskh Arabic',serif; font-size:1.1rem; font-weight:bold; cursor:pointer; transition:all 0.3s; box-shadow:0 4px 12px var(--accent-soft);">
           قُل آمين 🤲
         </button>
       </div>
       
-      <div style="background:rgba(196,152,64,.05); border:1px solid rgba(196,152,64,.18); border-radius:12px; padding:14px 16px; margin-bottom:16px; text-align:center;">
+      <div style="background:var(--accent-soft); border:1px solid var(--accent-soft); border-radius:12px; padding:14px 16px; margin-bottom:16px; text-align:center;">
         <p style="font-family:'Noto Naskh Arabic',serif; font-size:.92rem; color:var(--cream); line-height:1.9; opacity:.9;">
           لا تؤاخذونا على سهو أو خطأ غير مقصود. هذا التطبيق للتعليم والتذكير، ولا يُستفتى به؛ وللأحكام يُرجع إلى أهل العلم. وإن وجدت ملاحظة أو خطأً فأخبرنا ونصلحه بإذن الله.
         </p>
@@ -806,7 +811,7 @@ function haptic(ms){
 function applyTheme() {
   document.body.classList.toggle('light', state.theme === 'light');
   document.getElementById('themeBtn').textContent = state.theme === 'light' ? '🌙' : '☀️';
-  document.getElementById('metaThemeColor').setAttribute('content', state.theme === 'light' ? '#F5F2EB' : '#091A10');
+  document.getElementById('metaThemeColor').setAttribute('content', state.theme === 'light' ? '#F2F1ED' : '#0E1113');
 }
 function toggleTheme() {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
